@@ -201,10 +201,52 @@
 }
 
 .item-card {
-  padding: 17px 18px;
+  width: 100%;
+  padding: 12px;
   border: 1px solid #e8ede8;
   border-radius: 10px;
   background: #fff;
+  color: inherit;
+  text-align: left;
+}
+
+.item-card-link {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.item-card-link:hover {
+  border-color: #cbdacf;
+  box-shadow: 0 8px 20px rgb(34 54 42 / 7%);
+  transform: translateY(-1px);
+}
+
+.item-thumbnail {
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #edf4ee;
+  color: #73937a;
+  font-size: 28px;
+  font-weight: 750;
+}
+
+.item-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.item-card-body {
+  min-width: 0;
+  display: block;
 }
 
 .item-card-heading {
@@ -213,11 +255,15 @@
   gap: 10px;
 }
 
-.item-card-heading h3 {
+.item-name {
+  min-width: 0;
   margin: 0;
   color: #2d3d33;
   font-size: 15px;
   font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   overflow-wrap: anywhere;
 }
 
@@ -253,11 +299,168 @@
 .item-description,
 .item-contact,
 .item-photo {
+  display: block;
   margin: 9px 0 0;
   color: #6f7a72;
   font-size: 12px;
   line-height: 1.6;
   overflow-wrap: anywhere;
+}
+
+.item-card-arrow {
+  color: #91a096;
+  font-size: 26px;
+  line-height: 1;
+  text-align: center;
+}
+
+.detail-card {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: 26px 30px 30px;
+  border: 1px solid #e9ece8;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgb(34 54 42 / 5%);
+}
+
+.detail-back {
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #78837b;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.detail-back:hover {
+  color: #34764d;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 26px;
+}
+
+.detail-photo {
+  min-height: 280px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #edf4ee;
+}
+
+.detail-photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  display: block;
+  object-fit: cover;
+}
+
+.detail-photo-placeholder {
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 9px;
+  color: #829488;
+  font-size: 12px;
+}
+
+.detail-photo-placeholder > span:first-child {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: #dcece1;
+  color: #31704a;
+  font-size: 25px;
+  font-weight: 750;
+}
+
+.detail-heading h2 {
+  margin: 10px 0 18px;
+  color: #26372e;
+  font-size: 23px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.detail-info {
+  display: grid;
+  gap: 13px;
+  margin: 0;
+}
+
+.detail-info div {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #edf0ed;
+}
+
+.detail-info div:last-child {
+  border-bottom: 0;
+}
+
+.detail-info dt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #929b94;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.detail-info dt span {
+  color: #60836b;
+  font-size: 14px;
+}
+
+.detail-info dd {
+  margin: 5px 0 0 21px;
+  color: #3d4c43;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.detail-section {
+  margin-top: 24px;
+  padding: 18px;
+  border: 1px solid #e8ede8;
+  border-radius: 10px;
+}
+
+.detail-section h3 {
+  margin: 0 0 8px;
+  color: #3b4b41;
+  font-size: 13px;
+}
+
+.detail-section p {
+  margin: 0;
+  color: #69756d;
+  font-size: 12px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pickup-section {
+  border-color: #dfe9df;
+  background: #f7faf7;
+}
+
+.empty-detail {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
 }
 
 .success-message,
@@ -599,6 +802,35 @@
 
   .field-full {
     grid-column: auto;
+  }
+
+  .item-card-link {
+    grid-template-columns: 64px minmax(0, 1fr) 12px;
+    gap: 10px;
+  }
+
+  .item-thumbnail {
+    width: 64px;
+    height: 64px;
+  }
+
+  .item-name {
+    white-space: normal;
+  }
+
+  .detail-card {
+    padding: 22px 18px 24px;
+  }
+
+  .detail-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .detail-photo,
+  .detail-photo img,
+  .detail-photo-placeholder {
+    min-height: 220px;
   }
 }
 
