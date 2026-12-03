@@ -34,6 +34,21 @@
   font-size: 16px;
 }
 
+.login-link {
+  border: 1px solid #d5e2d7;
+  border-radius: 8px;
+  padding: 8px 16px;
+  color: #31704a;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.login-link:hover {
+  background: #f3f8f4;
+}
+
 .intro {
   padding: 54px 0 40px;
 }
@@ -120,6 +135,98 @@
   text-align: center;
 }
 
+.login-page {
+  min-height: 100vh;
+}
+
+.login-panel {
+  width: min(440px, 100%);
+  margin: 72px auto;
+  border: 1px solid #e8e8e4;
+  border-radius: 16px;
+  padding: 36px;
+  box-shadow: 0 12px 36px rgb(35 51 45 / 6%);
+}
+
+.login-panel h1 {
+  margin: 0;
+  color: #24352d;
+  font-size: 28px;
+  letter-spacing: -0.04em;
+}
+
+.login-copy {
+  margin: 10px 0 28px;
+  color: #737d76;
+  font-size: 14px;
+}
+
+.login-form {
+  display: grid;
+  gap: 10px;
+}
+
+.login-form label {
+  margin-top: 8px;
+  color: #34443a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.login-form input {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #d9e0d9;
+  border-radius: 8px;
+  padding: 0 12px;
+  color: #26372e;
+  font: inherit;
+}
+
+.login-form input:focus {
+  border-color: #548064;
+  outline: 3px solid #dcece1;
+}
+
+.login-submit {
+  min-height: 46px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #31704a;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.login-submit:hover {
+  background: #285d3d;
+}
+
+.login-notice {
+  margin: 4px 0 0;
+  border-radius: 8px;
+  background: #f3f5f2;
+  padding: 12px;
+  color: #56645a;
+  font-size: 13px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 24px;
+  color: #548064;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
 @media (max-width: 760px) {
   .page {
     padding: 0 20px;
@@ -128,7 +235,6 @@
   .intro {
     padding: 40px 0 32px;
   }
-
 }
 
 @media (max-width: 480px) {
@@ -138,5 +244,10 @@
 
   .site-header {
     min-height: 64px;
+  }
+
+  .login-panel {
+    margin: 40px auto;
+    padding: 28px 22px;
   }
 }
