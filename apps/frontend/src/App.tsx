@@ -91,6 +91,7 @@ const initialItem: LostItem = {
 }
 
 function App() {
+  const isLoginPage = window.location.pathname === '/login'
   const [view, setView] = useState<'search' | 'register' | 'detail'>('search')
   const [item, setItem] = useState(initialItem)
   const [storedItems, setStoredItems] = useState(readStoredItems)
@@ -162,6 +163,10 @@ function App() {
     reader.readAsDataURL(file)
   }
 
+  if (isLoginPage) {
+    return <LoginPage />
+  }
+
   return (
     <main className="page">
       <header className="site-header">
@@ -200,6 +205,7 @@ function App() {
           >
             落とし物を登録
           </a>
+          <a className="login-link" href="/login">ログイン</a>
         </nav>
       </header>
 
@@ -511,6 +517,59 @@ function App() {
         <span className="footer-mark" aria-hidden="true">落</span>
         <span>みんなでつなぐ、落とし物と持ち主。</span>
       </footer>
+    </main>
+  )
+}
+
+function LoginPage() {
+  const [notice, setNotice] = useState('')
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setNotice('ログイン機能は現在準備中です。')
+  }
+
+  return (
+    <main className="page login-page">
+      <header className="site-header">
+        <a className="brand" href="/" aria-label="おとしもの案内トップ">
+          <span className="brand-mark" aria-hidden="true">落</span>
+          <span>おとしもの案内</span>
+        </a>
+      </header>
+
+      <section className="login-panel" aria-labelledby="login-title">
+        <p className="eyebrow">施設職員・学生向け</p>
+        <h1 id="login-title">ログイン</h1>
+        <p className="login-copy">アカウント情報を入力してください。</p>
+
+        <form className="login-form" onSubmit={handleSubmit}>
+          <label htmlFor="email">メールアドレス</label>
+          <input
+            autoComplete="email"
+            id="email"
+            name="email"
+            placeholder="name@example.com"
+            required
+            type="email"
+          />
+
+          <label htmlFor="password">パスワード</label>
+          <input
+            autoComplete="current-password"
+            id="password"
+            name="password"
+            placeholder="パスワードを入力"
+            required
+            type="password"
+          />
+
+          <button className="login-submit" type="submit">ログイン</button>
+          {notice && <p className="login-notice" role="status">{notice}</p>}
+        </form>
+
+        <a className="login-back-link" href="/">落とし物一覧に戻る</a>
+      </section>
     </main>
   )
 }
