@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "team-nine-backend",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-03",
+  "dev": {
+    "port": 8787
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "team-nine",
+      "database_id": "local-team-nine",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

@@ -20,3 +20,21 @@ HTML, JS(TSでも可), CSS
 - PO: @kurazuuuuuu
 - SM: @kamekodai
 - Dev: @KAYAKUcreeper
+
+## 開発環境
+
+- Node.js 24 以上
+- pnpm 12
+
+```sh
+pnpm install
+pnpm db:migrate   # ローカルD1にマイグレーションを適用
+pnpm dev          # FE: http://localhost:5173 / BE: http://localhost:8787
+```
+
+| パス | 内容 |
+| --- | --- |
+| `apps/frontend` | Vite + React + TypeScript。`/api` は BE にプロキシ |
+| `apps/backend` | Hono on Cloudflare Workers + D1(binding: `DB`)。マイグレーションは `apps/backend/migrations` |
+
+`apps/backend/wrangler.jsonc` を変更したら `pnpm --filter backend cf-typegen` で型を再生成する。
