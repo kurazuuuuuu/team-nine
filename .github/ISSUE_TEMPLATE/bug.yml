@@ -1,0 +1,51 @@
+name: バグ報告
+description: 想定どおりに動かないものを報告する
+labels:
+  - bug
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 何が起きたか
+      placeholder: 落とし物を登録すると一覧に表示されない
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待する動き
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 実際の動き
+      description: エラーメッセージやスクリーンショットがあれば貼る
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 領域
+      description: 選んだ領域のラベル(frontend / backend / infra)も付けてください
+      multiple: true
+      options:
+        - frontend
+        - backend
+        - infra
+        - わからない
+  - type: input
+    id: environment
+    attributes:
+      label: 環境
+      placeholder: ローカル / macOS / Chrome 142

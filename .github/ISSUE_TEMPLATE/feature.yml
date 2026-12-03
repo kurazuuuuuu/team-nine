@@ -1,0 +1,42 @@
+name: 機能・タスク
+description: 新しい機能や実装タスクを登録する
+body:
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景・目的
+      description: なぜ必要か、誰が何に困っているか
+      placeholder: 職員が保管期限の近い落とし物を見落とすので、一覧で気づけるようにしたい
+  - type: textarea
+    id: todo
+    attributes:
+      label: やること
+      description: 実装する内容
+      placeholder: |
+        - 一覧画面で保管期限まで7日以内の物を強調表示する
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: 完了条件
+      description: どうなったら完了か。確認できる形で書く
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 領域
+      description: 選んだ領域のラベル(frontend / backend / infra)も付けてください
+      multiple: true
+      options:
+        - frontend
+        - backend
+        - infra
+  - type: textarea
+    id: notes
+    attributes:
+      label: 補足
+      description: 関連Issue、参考資料、画面イメージなど
