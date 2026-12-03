@@ -13,5 +13,11 @@
       "database_id": "local-team-nine",
       "migrations_dir": "migrations"
     }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "IMAGES",
+      "bucket_name": "team-nine-images"
+    }
   ]
 }
