@@ -35,6 +35,6 @@ pnpm dev          # FE: http://localhost:5173 / BE: http://localhost:8787
 | パス | 内容 |
 | --- | --- |
 | `apps/frontend` | Vite + React + TypeScript。`/api` は BE にプロキシ |
-| `apps/backend` | Hono on Cloudflare Workers + D1(binding: `DB`)。マイグレーションは `apps/backend/migrations` |
+| `apps/backend` | Hono on Cloudflare Workers + D1(binding: `DB`) + R2(binding: `IMAGES`)。マイグレーションは `apps/backend/migrations`。ローカルでは D1・R2 とも `.wrangler/state` に保存される |
 
 `apps/backend/wrangler.jsonc` を変更したら `pnpm --filter backend cf-typegen` で型を再生成する。
