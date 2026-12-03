@@ -9,11 +9,14 @@ type LostItem = {
   details: string
   description: string
   contact: string
+  retentionDate: string
+  pickupRequirements: string
 }
 
 type RegisteredItem = LostItem & {
   id: string
   photoName: string
+  photoDataUrl: string
 }
 
 const storageKey = 'campus-lost-items'
@@ -39,7 +42,10 @@ function isRegisteredItem(value: unknown): value is RegisteredItem {
     'contact' in value &&
     typeof value.contact === 'string' &&
     'photoName' in value &&
-    typeof value.photoName === 'string'
+    typeof value.photoName === 'string' &&
+    (!('retentionDate' in value) || typeof value.retentionDate === 'string') &&
+    (!('pickupRequirements' in value) || typeof value.pickupRequirements === 'string') &&
+    (!('photoDataUrl' in value) || typeof value.photoDataUrl === 'string')
   )
 }
 
@@ -57,7 +63,13 @@ function readStoredItems(): StoredItems {
     if (!Array.isArray(parsedItems) || !parsedItems.every(isRegisteredItem)) {
       throw new Error('保存データの形式が正しくありません。')
     }
-    return { items: parsedItems, error: '' }
+    const normalizedItems = parsedItems.map((lostItem) => ({
+      ...lostItem,
+      retentionDate: lostItem.retentionDate ?? '',
+      pickupRequirements: lostItem.pickupRequirements ?? '',
+      photoDataUrl: lostItem.photoDataUrl ?? '',
+    }))
+    return { items: normalizedItems, error: '' }
   } catch {
     return {
       items: [],
@@ -74,15 +86,20 @@ const initialItem: LostItem = {
   details: '',
   description: '',
   contact: '',
+  retentionDate: '',
+  pickupRequirements: '',
 }
 
 function App() {
-  const [view, setView] = useState<'search' | 'register'>('register')
+  const [view, setView] = useState<'search' | 'register' | 'detail'>('search')
   const [item, setItem] = useState(initialItem)
   const [storedItems, setStoredItems] = useState(readStoredItems)
   const [photoName, setPhotoName] = useState('')
+  const [photoDataUrl, setPhotoDataUrl] = useState('')
+  const [selectedItemId, setSelectedItemId] = useState('')
   const [successMessage, setSuccessMessage] = useState('')
   const { items, error: storageError } = storedItems
+  const selectedItem = items.find((lostItem) => lostItem.id === selectedItemId)
 
   function updateField(field: keyof LostItem, value: string) {
     setItem((current) => ({ ...current, [field]: value }))
@@ -95,12 +112,14 @@ function App() {
         ...item,
         id: crypto.randomUUID(),
         photoName,
+        photoDataUrl,
       }
       const updatedItems = [newItem, ...items]
       window.localStorage.setItem(storageKey, JSON.stringify(updatedItems))
       setStoredItems({ items: updatedItems, error: '' })
       setItem(initialItem)
       setPhotoName('')
+      setPhotoDataUrl('')
       setSuccessMessage('落とし物を登録し、一覧に追加しました。')
       setView('search')
     } catch {
@@ -109,6 +128,38 @@ function App() {
         error: '登録内容を保存できませんでした。ブラウザの保存領域を確認して、もう一度お試しください。',
       }))
     }
+  }
+
+  function openDetail(lostItemId: string) {
+    setSelectedItemId(lostItemId)
+    setView('detail')
+  }
+
+  function formatDate(dateValue: string) {
+    if (!dateValue) return '未設定'
+    const date = new Date(`${dateValue}T00:00:00`)
+    if (Number.isNaN(date.getTime())) return dateValue
+    return new Intl.DateTimeFormat('ja-JP', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    }).format(date)
+  }
+
+  function handlePhotoChange(file: File | undefined) {
+    if (!file) {
+      setPhotoName('')
+      setPhotoDataUrl('')
+      return
+    }
+    setPhotoName(file.name)
+    const reader = new FileReader()
+    reader.onload = () => setPhotoDataUrl(typeof reader.result === 'string' ? reader.result : '')
+    reader.onerror = () => {
+      setPhotoName('')
+      setPhotoDataUrl('')
+    }
+    reader.readAsDataURL(file)
   }
 
   return (
@@ -157,12 +208,16 @@ function App() {
         <h1 id="page-title">
           {view === 'search'
             ? '落とし物を探す'
-            : '落とし物を登録する'}
+            : view === 'register'
+              ? '落とし物を登録する'
+              : '落とし物の詳細'}
         </h1>
         <p className="intro-copy">
           {view === 'search'
             ? '届けられた落とし物を一覧で確認できます。'
-            : '拾ったものの情報を入力してください。持ち主探しをお手伝いします。'}
+            : view === 'register'
+              ? '拾ったものの情報を入力してください。持ち主探しをお手伝いします。'
+              : '特徴を確認し、受け取り方法をチェックしてください。'}
         </p>
       </section>
 
@@ -181,19 +236,27 @@ function App() {
           {items.length > 0 ? (
             <ul className="item-list">
               {items.map((lostItem) => (
-                <li className="item-card" key={lostItem.id}>
-                  <div className="item-card-heading">
-                    <span className="category-chip">{lostItem.category}</span>
-                    <h3>{lostItem.name}</h3>
-                  </div>
-                  <p className="item-meta">
-                    <span>拾った日</span>{lostItem.foundDate}
-                    <span className="meta-divider" aria-hidden="true">·</span>
-                    <span>場所</span>{lostItem.location}{lostItem.details && `・${lostItem.details}`}
-                  </p>
-                  {lostItem.description && <p className="item-description">{lostItem.description}</p>}
-                  {lostItem.photoName && <p className="item-photo">📷 {lostItem.photoName}</p>}
-                  {lostItem.contact && <p className="item-contact">預け先：{lostItem.contact}</p>}
+                <li key={lostItem.id}>
+                  <button className="item-card item-card-link" onClick={() => openDetail(lostItem.id)} type="button">
+                    <span className="item-thumbnail" aria-hidden="true">
+                      {lostItem.photoDataUrl
+                        ? <img src={lostItem.photoDataUrl} alt="" />
+                        : <span>落</span>}
+                    </span>
+                    <span className="item-card-body">
+                      <span className="item-card-heading">
+                        <span className="category-chip">{lostItem.category}</span>
+                        <span className="item-name">{lostItem.name}</span>
+                      </span>
+                      <span className="item-meta">
+                        <span>拾った日</span>{formatDate(lostItem.foundDate)}
+                        <span className="meta-divider" aria-hidden="true">·</span>
+                        <span>場所</span>{lostItem.location}{lostItem.details && `・${lostItem.details}`}
+                      </span>
+                      {lostItem.description && <span className="item-description">{lostItem.description}</span>}
+                    </span>
+                    <span className="item-card-arrow" aria-hidden="true">›</span>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -208,7 +271,66 @@ function App() {
             落とし物を登録する <span aria-hidden="true">→</span>
           </button>
         </section>
-      ) : (
+      ) : view === 'detail' ? (
+        selectedItem ? (
+          <article className="detail-card" aria-label={`${selectedItem.name}の詳細`}>
+            <button className="detail-back" onClick={() => setView('search')} type="button">← 一覧に戻る</button>
+            <div className="detail-layout">
+              <div className="detail-photo">
+                {selectedItem.photoDataUrl
+                  ? <img src={selectedItem.photoDataUrl} alt={selectedItem.name} />
+                  : (
+                    <div className="detail-photo-placeholder" aria-label="写真未登録">
+                      <span aria-hidden="true">落</span>
+                      <span>写真未登録</span>
+                    </div>
+                  )}
+              </div>
+              <div className="detail-content">
+                <div className="detail-heading">
+                  <span className="category-chip">{selectedItem.category}</span>
+                  <h2>{selectedItem.name}</h2>
+                </div>
+                <dl className="detail-info">
+                  <div>
+                    <dt><span aria-hidden="true">◷</span>拾った日時</dt>
+                    <dd>{formatDate(selectedItem.foundDate)}</dd>
+                  </div>
+                  <div>
+                    <dt><span aria-hidden="true">⌖</span>発見場所</dt>
+                    <dd>{selectedItem.location}{selectedItem.details && `・${selectedItem.details}`}</dd>
+                  </div>
+                  <div>
+                    <dt><span aria-hidden="true">□</span>保管期限</dt>
+                    <dd>{formatDate(selectedItem.retentionDate)}</dd>
+                  </div>
+                  <div>
+                    <dt><span aria-hidden="true">⌂</span>預け先</dt>
+                    <dd>{selectedItem.contact || '未設定'}</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            {selectedItem.description && (
+              <section className="detail-section" aria-labelledby="detail-description">
+                <h3 id="detail-description">特徴・補足</h3>
+                <p>{selectedItem.description}</p>
+              </section>
+            )}
+
+            <section className="detail-section pickup-section" aria-labelledby="detail-pickup">
+              <h3 id="detail-pickup">受け取りに必要なこと</h3>
+              <p>{selectedItem.pickupRequirements || '預け先で本人確認を行ってください。詳細は窓口にお問い合わせください。'}</p>
+            </section>
+          </article>
+        ) : (
+          <section className="detail-card empty-detail" aria-live="polite">
+            <p>選択した落とし物が見つかりませんでした。</p>
+            <button className="button button-primary" onClick={() => setView('search')} type="button">一覧に戻る</button>
+          </section>
+        )
+          ) : (
         <form className="form-card" onSubmit={handleSubmit}>
           <div className="form-heading">
             <span className="step-number" aria-hidden="true">1</span>
@@ -318,7 +440,7 @@ function App() {
                 <input
                   accept="image/*"
                   className="visually-hidden"
-                  onChange={(event) => setPhotoName(event.target.files?.[0]?.name ?? '')}
+                  onChange={(event) => handlePhotoChange(event.target.files?.[0])}
                   type="file"
                 />
                 <span className="upload-icon" aria-hidden="true">＋</span>
@@ -337,22 +459,44 @@ function App() {
           <div className="form-heading secondary-heading">
             <span className="step-number step-number-muted" aria-hidden="true">3</span>
             <div>
-              <h2>届け先</h2>
-              <p>落とし物を預けた窓口を入力してください。</p>
+              <h2>保管・受け取り情報</h2>
+              <p>預け先と期限、受け取りに必要なことを入力してください。</p>
             </div>
             <span className="optional-note">任意</span>
           </div>
 
-          <label className="field">
-            <span className="field-label">預け先・連絡先</span>
-            <input
-              maxLength={120}
-              onChange={(event) => updateField('contact', event.target.value)}
-              placeholder="例：学生課 受付カウンター"
-              value={item.contact}
-            />
-            <span className="field-hint">個人の電話番号など、公開したくない情報は入力しないでください。</span>
-          </label>
+          <div className="form-grid">
+            <label className="field">
+              <span className="field-label">預け先・連絡先</span>
+              <input
+                maxLength={120}
+                onChange={(event) => updateField('contact', event.target.value)}
+                placeholder="例：学生課 受付カウンター"
+                value={item.contact}
+              />
+            </label>
+
+            <label className="field">
+              <span className="field-label">保管期限</span>
+              <input
+                onChange={(event) => updateField('retentionDate', event.target.value)}
+                type="date"
+                value={item.retentionDate}
+              />
+            </label>
+
+            <label className="field field-full">
+              <span className="field-label">受け取りに必要なこと</span>
+              <textarea
+                maxLength={500}
+                onChange={(event) => updateField('pickupRequirements', event.target.value)}
+                placeholder="例：学生証を持参し、受付でこの落とし物について申請してください。"
+                rows={3}
+                value={item.pickupRequirements}
+              />
+              <span className="field-hint">本人確認、持ち物、受付時間などを入力してください。</span>
+            </label>
+          </div>
 
           <div className="form-actions">
             <button className="back-link" onClick={() => setView('search')} type="button">← 一覧に戻る</button>
