@@ -459,6 +459,7 @@ function App() {
                 <span className="upload-format">JPG・PNG</span>
               </label>
               <span className="field-hint">名前や個人情報が写り込まないようご注意ください。</span>
+              <span className="field-hint">写真は登録済みの分と合わせて合計約3MBまで保存できます。</span>
             </div>
           </div>
 
