@@ -1,0 +1,149 @@
+.card {
+  composes: surface from '../styles/surface.module.css';
+  padding: 26px 30px 30px;
+}
+
+.back {
+  margin-bottom: 20px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 26px;
+}
+
+.photo {
+  min-height: 280px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #edf4ee;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  display: block;
+  object-fit: cover;
+}
+
+.placeholder {
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 9px;
+  color: #829488;
+  font-size: 12px;
+}
+
+.placeholder > span:first-child {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: #dcece1;
+  color: #31704a;
+  font-size: 25px;
+  font-weight: 750;
+}
+
+.heading h2 {
+  margin: 10px 0 18px;
+  color: #26372e;
+  font-size: 23px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.info {
+  display: grid;
+  gap: 13px;
+  margin: 0;
+}
+
+.info div {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #edf0ed;
+}
+
+.info div:last-child {
+  border-bottom: 0;
+}
+
+.info dt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #929b94;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.info dt span {
+  color: #60836b;
+  font-size: 14px;
+}
+
+.info dd {
+  margin: 5px 0 0 21px;
+  color: #3d4c43;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.section {
+  margin-top: 24px;
+  padding: 18px;
+  border: 1px solid #e8ede8;
+  border-radius: 10px;
+}
+
+.section h3 {
+  margin: 0 0 8px;
+  color: #3b4b41;
+  font-size: 13px;
+}
+
+.section p {
+  margin: 0;
+  color: #69756d;
+  font-size: 12px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pickup {
+  border-color: #dfe9df;
+  background: #f7faf7;
+}
+
+.notFound {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 22px 18px 24px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .photo,
+  .photo img,
+  .placeholder {
+    min-height: 220px;
+  }
+}

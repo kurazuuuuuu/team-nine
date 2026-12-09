@@ -1,0 +1,18 @@
+.message {
+  margin: 0 auto 16px;
+  width: min(760px, 100%);
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.success {
+  background: #eaf4eb;
+  color: #326b42;
+}
+
+.error {
+  background: #fff3ef;
+  color: #9c4b3b;
+}

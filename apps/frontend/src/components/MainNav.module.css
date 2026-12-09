@@ -1,0 +1,43 @@
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav a {
+  padding: 9px 13px;
+  border-radius: 8px;
+  color: #69756d;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.nav .login {
+  border: 1px solid #d5e2d7;
+}
+
+.nav a:hover,
+.nav .current {
+  background: #edf4ee;
+  color: #2f7048;
+}
+
+@media (max-width: 640px) {
+  .nav {
+    gap: 2px;
+  }
+
+  .nav a {
+    padding: 8px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  .nav a {
+    padding: 7px 6px;
+    font-size: 10px;
+  }
+}

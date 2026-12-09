@@ -1,0 +1,101 @@
+.card {
+  composes: surface from '../styles/surface.module.css';
+  padding: 30px 34px 28px;
+}
+
+.heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.heading h2 {
+  margin: 0;
+  color: #26372e;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.heading p {
+  margin: 5px 0 0;
+  color: #89918b;
+  font-size: 12px;
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #f3f5f2;
+  color: #56645a;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.sort span {
+  color: #31704a;
+  font-size: 15px;
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 48px 20px;
+  border: 1px dashed #d9e0d9;
+  border-radius: 11px;
+  color: #7d867f;
+  text-align: center;
+}
+
+.emptyIcon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: #f1f5f1;
+  color: #66836d;
+  font-size: 29px;
+  line-height: 1;
+}
+
+.empty p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.empty > span:last-child {
+  margin-top: 6px;
+  color: #9aa29c;
+  font-size: 11px;
+}
+
+.action {
+  margin-top: 20px;
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 24px 19px 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .card {
+    padding: 21px 15px 17px;
+  }
+}

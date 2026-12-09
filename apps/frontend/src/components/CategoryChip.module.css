@@ -1,0 +1,9 @@
+.chip {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #edf4ee;
+  color: #4a7655;
+  font-size: 10px;
+  font-weight: 650;
+}
