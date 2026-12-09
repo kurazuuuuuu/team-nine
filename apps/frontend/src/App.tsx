@@ -70,7 +70,8 @@ function readStoredItems(): StoredItems {
       photoDataUrl: lostItem.photoDataUrl ?? '',
     }))
     return { items: normalizedItems, error: '' }
-  } catch {
+  } catch (error) {
+    console.error('落とし物の読み込みに失敗しました', error)
     return {
       items: [],
       error: '保存済みの落とし物を読み込めませんでした。ブラウザの保存領域を確認してください。',
@@ -123,7 +124,8 @@ function App() {
       setPhotoDataUrl('')
       setSuccessMessage('落とし物を登録し、一覧に追加しました。')
       setView('search')
-    } catch {
+    } catch (error) {
+      console.error('落とし物の保存に失敗しました', error)
       setStoredItems((current) => ({
         ...current,
         error: '登録内容を保存できませんでした。ブラウザの保存領域を確認して、もう一度お試しください。',
