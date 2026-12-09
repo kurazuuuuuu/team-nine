@@ -1,0 +1,22 @@
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 38px;
+  padding: 20px 0 28px;
+  border-top: 1px solid #e8e8e4;
+  color: #89918b;
+  font-size: 11px;
+}
+
+.mark {
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: #dcece1;
+  color: #31704a;
+  font-size: 11px;
+}

@@ -1,0 +1,35 @@
+.card {
+  composes: surface from '../styles/surface.module.css';
+  padding: 34px 40px 30px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 30px;
+  padding-top: 23px;
+  border-top: 1px solid #edf0ed;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 25px 20px 22px;
+  }
+}
+
+@media (max-width: 380px) {
+  .card {
+    padding: 23px 16px 19px;
+  }
+
+  .actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .back {
+    text-align: center;
+  }
+}

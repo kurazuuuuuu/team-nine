@@ -38,3 +38,19 @@ pnpm dev          # FE: http://localhost:5173 / BE: http://localhost:8787
 | `apps/backend` | Hono on Cloudflare Workers + D1(binding: `DB`) + R2(binding: `IMAGES`)。マイグレーションは `apps/backend/migrations`。ローカルでは D1・R2 とも `.wrangler/state` に保存される |
 
 `apps/backend/wrangler.jsonc` を変更したら `pnpm --filter backend cf-typegen` で型を再生成する。
+
+### フロントエンドの構成
+
+`apps/frontend/src` は役割ごとに分ける。
+
+| パス | 内容 |
+| --- | --- |
+| `App.tsx` | URL と画面の対応 |
+| `pages/` | 画面。一覧(`/`)・詳細(`/items/:id`)・登録(`/register`)・ログイン(`/login`) |
+| `components/` | 複数の画面で使う部品と、画面から切り出した部品 |
+| `hooks/` | 画面から状態を使うためのフック。落とし物のデータは `useLostItems`、登録フォームの入力内容は `useRegisterForm` |
+| `providers/` | フックが返す状態の本体。画面を移動しても消えないよう `main.tsx` で全体を囲む |
+| `lib/` | 型、保存処理、選択肢、整形など React に依存しない処理 |
+| `styles/` | 複数のコンポーネントで共有するスタイル |
+
+スタイルは CSS Modules で、コンポーネントと同じ場所に `<コンポーネント名>.module.css` を置く。

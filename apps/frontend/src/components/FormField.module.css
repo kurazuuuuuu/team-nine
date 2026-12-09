@@ -1,0 +1,70 @@
+.required {
+  color: #d36e5c;
+}
+
+.field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.label {
+  color: #39483f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.field input:not([type='file']),
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid #dfe5df;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #34443a;
+  font: inherit;
+  font-size: 13px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.field textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #a7afa9;
+}
+
+.field select:invalid {
+  color: #a7afa9;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: #6b9b78;
+  box-shadow: 0 0 0 3px rgb(74 133 91 / 12%);
+}
+
+.hint {
+  color: #929b94;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .fullWidth {
+    grid-column: auto;
+  }
+}

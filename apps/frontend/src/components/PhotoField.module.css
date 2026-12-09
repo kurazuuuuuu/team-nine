@@ -1,0 +1,65 @@
+.area {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px dashed #cbd7cc;
+  border-radius: 9px;
+  background: #fbfcfb;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.area:hover,
+.area:focus-within {
+  border-color: #6b9b78;
+  background: #f6faf6;
+}
+
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 9px;
+  background: #e9f2ea;
+  color: #477b54;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: #89938b;
+  font-size: 11px;
+}
+
+.text strong {
+  overflow: hidden;
+  color: #3c4d42;
+  font-size: 12px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.format {
+  margin-left: auto;
+  color: #9aa39c;
+  font-size: 10px;
+}
