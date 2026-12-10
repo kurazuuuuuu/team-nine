@@ -40,6 +40,75 @@
   font-size: 15px;
 }
 
+.controls {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 14px;
+  border: 1px solid #edf0ec;
+  border-radius: 9px;
+  background: #fafbf9;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #69766d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.control select,
+.control input {
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #dfe5df;
+  border-radius: 7px;
+  background: #fff;
+  color: #34443a;
+  font-size: 12px;
+}
+
+.control select {
+  min-width: 150px;
+}
+
+.dateRange {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+}
+
+.rangeSeparator {
+  padding-bottom: 10px;
+  color: #89918b;
+  font-size: 12px;
+}
+
+.clear,
+.clearEmpty {
+  min-height: 38px;
+  border: 0;
+  border-radius: 7px;
+  background: #edf4ef;
+  color: #356847;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.clear {
+  margin-left: auto;
+  padding: 0 12px;
+}
+
+.clearEmpty {
+  margin-top: 14px;
+  padding: 0 16px;
+}
+
 .empty {
   display: flex;
   align-items: center;
@@ -91,6 +160,25 @@
 @media (max-width: 640px) {
   .card {
     padding: 24px 19px 20px;
+  }
+
+  .controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .dateRange {
+    align-items: end;
+  }
+
+  .control,
+  .control select,
+  .control input {
+    width: 100%;
+  }
+
+  .clear {
+    margin-left: 0;
   }
 }
 

@@ -17,6 +17,7 @@ export type NewLostItem = LostItem & {
 
 export type RegisteredItem = NewLostItem & {
   id: string
+  registeredAt?: string
 }
 
 export function isRegisteredItem(value: unknown): value is RegisteredItem {
@@ -25,6 +26,7 @@ export function isRegisteredItem(value: unknown): value is RegisteredItem {
     value !== null &&
     'id' in value &&
     typeof value.id === 'string' &&
+    (!('registeredAt' in value) || typeof value.registeredAt === 'string') &&
     'name' in value &&
     typeof value.name === 'string' &&
     'category' in value &&

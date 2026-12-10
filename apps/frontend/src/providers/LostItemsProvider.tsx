@@ -25,7 +25,7 @@ export function LostItemsProvider({ children }: { children: ReactNode }) {
 
   async function addItem(newItem: NewLostItem) {
     try {
-      const updatedItems = [{ ...newItem, id: crypto.randomUUID() }, ...items]
+      const updatedItems = [{ ...newItem, id: crypto.randomUUID(), registeredAt: new Date().toISOString() }, ...items]
       saveLostItems(updatedItems)
       setStoredItems({ items: updatedItems, error: '' })
       return true

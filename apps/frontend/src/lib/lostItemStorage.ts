@@ -15,6 +15,7 @@ export function loadLostItems(): RegisteredItem[] {
     retentionDate: lostItem.retentionDate ?? '',
     pickupRequirements: lostItem.pickupRequirements ?? '',
     photoDataUrl: lostItem.photoDataUrl ?? '',
+    registeredAt: lostItem.registeredAt ?? '',
   }))
 }
 
