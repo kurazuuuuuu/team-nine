@@ -12,6 +12,7 @@ export type StoredImage = {
 export interface ImageStore {
   put(data: ArrayBuffer, contentType: ImageContentType): Promise<string>
   get(key: string): Promise<StoredImage | null>
+  exists(key: string): Promise<boolean>
   delete(key: string): Promise<void>
 }
 
@@ -35,6 +36,9 @@ export function createR2ImageStore(bucket: R2Bucket): ImageStore {
         size: object.size,
         etag: object.httpEtag,
       }
+    },
+    async exists(key) {
+      return (await bucket.head(key)) !== null
     },
     async delete(key) {
       await bucket.delete(key)

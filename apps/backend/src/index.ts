@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 import { imageRoutes } from './images/routes'
+import { itemRoutes } from './items/routes'
 
 const app = new Hono<{ Bindings: CloudflareBindings }>().basePath('/api')
 
@@ -9,5 +10,6 @@ app.get('/health', async (c) => {
 })
 
 app.route('/images', imageRoutes)
+app.route('/items', itemRoutes)
 
 export default app
