@@ -1,8 +1,10 @@
+import { Calendar, Clock, House, MapPin, type LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useParams } from 'react-router'
 import { BackToListLink } from '../components/BackToListLink'
 import { ButtonLink } from '../components/Button'
 import { CategoryChip } from '../components/CategoryChip'
+import { CategoryIcon } from '../components/CategoryIcon'
 import { LostItemsError } from '../components/LostItemsError'
 import { PageIntro } from '../components/PageIntro'
 import { useLostItems } from '../hooks/useLostItems'
@@ -18,7 +20,7 @@ export function ItemDetailPage() {
 
   return (
     <>
-      <PageIntro title="落とし物の詳細" copy="特徴を確認し、受け取り方法をチェックしてください。" />
+      <PageIntro title="落とし物の詳細" />
       <LostItemsError />
       {item ? <ItemDetail item={item} /> : <ItemNotFound />}
     </>
@@ -30,26 +32,28 @@ function ItemDetail({ item }: { item: RegisteredItem }) {
     <article className={styles.card} aria-label={`${item.name}の詳細`}>
       <BackToListLink className={styles.back} />
       <div className={styles.layout}>
-        <div className={styles.photo}>
-          {item.photoDataUrl ? (
+        {item.photoDataUrl ? (
+          <div className={styles.photo}>
             <img src={item.photoDataUrl} alt={item.name} />
-          ) : (
-            <div className={styles.placeholder} aria-label="写真未登録">
-              <span aria-hidden="true">落</span>
-              <span>写真未登録</span>
-            </div>
-          )}
-        </div>
-        <div>
+          </div>
+        ) : (
+          <div className={styles.placeholder} aria-label="写真未登録">
+            <span className={styles.placeholderIcon}>
+              <CategoryIcon category={item.category} size={28} />
+            </span>
+            <span>写真未登録</span>
+          </div>
+        )}
+        <div className={styles.summary}>
           <div className={styles.heading}>
             <CategoryChip category={item.category} />
             <h2>{item.name}</h2>
           </div>
           <dl className={styles.info}>
-            <InfoRow icon="◷" label="拾った日時">{formatDate(item.foundDate)}</InfoRow>
-            <InfoRow icon="⌖" label="発見場所">{formatLocation(item)}</InfoRow>
-            <InfoRow icon="□" label="保管期限">{formatDate(item.retentionDate)}</InfoRow>
-            <InfoRow icon="⌂" label="預け先">{item.contact || '未設定'}</InfoRow>
+            <InfoRow icon={Calendar} label="拾った日">{formatDate(item.foundDate)}</InfoRow>
+            <InfoRow icon={MapPin} label="発見場所">{formatLocation(item)}</InfoRow>
+            <InfoRow icon={Clock} label="保管期限">{formatDate(item.retentionDate)}</InfoRow>
+            <InfoRow icon={House} label="預け先">{item.contact || '未設定'}</InfoRow>
           </dl>
         </div>
       </div>
@@ -70,15 +74,15 @@ function ItemDetail({ item }: { item: RegisteredItem }) {
 }
 
 type InfoRowProps = {
-  icon: string
+  icon: LucideIcon
   label: string
   children: ReactNode
 }
 
-function InfoRow({ icon, label, children }: InfoRowProps) {
+function InfoRow({ icon: Icon, label, children }: InfoRowProps) {
   return (
     <div>
-      <dt><span aria-hidden="true">{icon}</span>{label}</dt>
+      <dt><Icon aria-hidden="true" size={16} />{label}</dt>
       <dd>{children}</dd>
     </div>
   )

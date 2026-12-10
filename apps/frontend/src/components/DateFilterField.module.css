@@ -1,0 +1,73 @@
+.field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #3d4c43;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.trigger {
+  min-width: 170px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid #848f87;
+  border-radius: 8px;
+  background: #fff;
+  color: #24352d;
+  font-size: 16px;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+}
+
+.trigger:focus-visible {
+  outline: 3px solid #34764d;
+  outline-offset: 2px;
+}
+
+.placeholder,
+.icon {
+  color: #5f6b63;
+}
+
+.icon {
+  flex: 0 0 auto;
+}
+
+.value {
+  color: #24352d;
+}
+
+.nativeInput {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .trigger {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+.value,
+.placeholder {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

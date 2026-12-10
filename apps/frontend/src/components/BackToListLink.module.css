@@ -1,11 +1,14 @@
 .link {
-  display: inline-block;
-  color: #78837b;
-  font-size: 12px;
-  font-weight: 650;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #3f6f4c;
+  font-size: 14px;
+  font-weight: 700;
   text-decoration: none;
 }
 
 .link:hover {
-  color: #34764d;
+  color: #28643f;
 }

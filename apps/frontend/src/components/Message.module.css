@@ -1,9 +1,9 @@
 .message {
-  margin: 0 auto 16px;
-  width: min(760px, 100%);
+  margin: 0 0 16px;
+  width: min(880px, 100%);
   padding: 12px 15px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.6;
 }
 

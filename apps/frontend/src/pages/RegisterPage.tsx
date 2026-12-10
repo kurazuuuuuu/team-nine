@@ -1,8 +1,9 @@
+import { ArrowRight } from 'lucide-react'
 import type { FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { BackToListLink } from '../components/BackToListLink'
 import { Button } from '../components/Button'
-import { FormField } from '../components/FormField'
+import { FormField, FormFieldGroup } from '../components/FormField'
 import { FormDivider, FormSection } from '../components/FormSection'
 import { LostItemsError } from '../components/LostItemsError'
 import { PageIntro } from '../components/PageIntro'
@@ -28,11 +29,11 @@ export function RegisterPage() {
 
   return (
     <>
-      <PageIntro title="落とし物を登録する" copy="拾ったものの情報を入力してください。持ち主探しをお手伝いします。" />
+      <PageIntro title="落とし物を登録する" />
       <LostItemsError />
       <form className={styles.card} onSubmit={handleSubmit}>
         <FormSection step={1} title="落とし物の情報" copy="わかる範囲で入力してください。" required>
-          <FormField label="落とし物の名前" required>
+          <FormField label="落とし物の名前" required fullWidth>
             <input
               autoComplete="off"
               maxLength={80}
@@ -58,22 +59,24 @@ export function RegisterPage() {
               value={values.foundDate}
             />
           </FormField>
-          <FormField label="拾った場所" required>
-            <SelectInput
-              onChange={(value) => updateField('location', value)}
-              options={locations}
-              placeholder="場所を選択"
-              value={values.location}
-            />
-          </FormField>
-          <FormField label="くわしい場所" fullWidth hints={['建物名や目印など、わかる範囲で入力してください。']}>
-            <input
-              maxLength={100}
-              onChange={(event) => updateField('details', event.target.value)}
-              placeholder="例：2階 ラウンジの窓側"
-              value={values.details}
-            />
-          </FormField>
+          <FormFieldGroup label="拾った場所" required hint="建物名や目印など、わかる範囲で入力してください。">
+            <FormField label="場所" required>
+              <SelectInput
+                onChange={(value) => updateField('location', value)}
+                options={locations}
+                placeholder="場所を選択"
+                value={values.location}
+              />
+            </FormField>
+            <FormField label="補足情報">
+              <input
+                maxLength={100}
+                onChange={(event) => updateField('details', event.target.value)}
+                placeholder="例：2階 ラウンジの窓側"
+                value={values.details}
+              />
+            </FormField>
+          </FormFieldGroup>
         </FormSection>
 
         <FormDivider />
@@ -123,7 +126,7 @@ export function RegisterPage() {
         <div className={styles.actions}>
           <BackToListLink className={styles.back} />
           <Button type="submit">
-            登録して一覧を見る <span aria-hidden="true">→</span>
+            登録して一覧を見る<ArrowRight aria-hidden="true" size={18} />
           </Button>
         </div>
       </form>
