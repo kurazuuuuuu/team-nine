@@ -80,7 +80,7 @@ export function ItemListPage() {
           <label className={styles.control}>
             <span>並び替え</span>
             <select value={sortOrder} onChange={(event) => setSortOrder(event.target.value as SortOrder)}>
-              <option value="registered">↓ 新しい順</option>
+              <option value="registered">新しい順</option>
               <option value="foundDate">拾った日付順</option>
               <option value="category">カテゴリ順</option>
             </select>
