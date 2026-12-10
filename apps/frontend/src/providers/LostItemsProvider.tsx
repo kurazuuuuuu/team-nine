@@ -4,6 +4,7 @@ import type { NewLostItem, RegisteredItem } from '../lib/lostItem'
 import { readDemoMode } from '../lib/demoMode'
 import { loadLostItems, saveLostItems } from '../lib/lostItemStorage'
 import { mockLostItems } from '../lib/mockLostItems'
+import { validateLostItemDates } from '../lib/dateValidation'
 
 type StoredItems = {
   items: RegisteredItem[]
@@ -28,6 +29,12 @@ export function LostItemsProvider({ children }: { children: ReactNode }) {
   const items = isDemoMode ? [...storedItems, ...mockLostItems] : storedItems
 
   async function addItem(newItem: NewLostItem) {
+    const dateValidation = validateLostItemDates(newItem.foundDate, newItem.retentionDate)
+    if (!dateValidation.valid) {
+      setStoredItems((current) => ({ ...current, error: dateValidation.message }))
+      return false
+    }
+
     try {
       const updatedItems = [{ ...newItem, id: crypto.randomUUID(), registeredAt: new Date().toISOString() }, ...storedItems]
       saveLostItems(updatedItems)

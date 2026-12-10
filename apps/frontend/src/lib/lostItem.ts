@@ -1,3 +1,5 @@
+import { validateLostItemDates } from './dateValidation'
+
 export type LostItem = {
   name: string
   category: string
@@ -21,7 +23,7 @@ export type RegisteredItem = NewLostItem & {
 }
 
 export function isRegisteredItem(value: unknown): value is RegisteredItem {
-  return (
+  if (
     typeof value === 'object' &&
     value !== null &&
     'id' in value &&
@@ -46,5 +48,10 @@ export function isRegisteredItem(value: unknown): value is RegisteredItem {
     (!('retentionDate' in value) || typeof value.retentionDate === 'string') &&
     (!('pickupRequirements' in value) || typeof value.pickupRequirements === 'string') &&
     (!('photoDataUrl' in value) || typeof value.photoDataUrl === 'string')
-  )
+  ) {
+    const item = value as Record<string, unknown>
+    const retentionDate = typeof item.retentionDate === 'string' ? item.retentionDate : ''
+    return validateLostItemDates(item.foundDate as string, retentionDate).valid
+  }
+  return false
 }

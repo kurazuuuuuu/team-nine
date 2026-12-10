@@ -10,6 +10,7 @@ import { PhotoField } from '../components/PhotoField'
 import { SelectInput } from '../components/SelectInput'
 import { useLostItems } from '../hooks/useLostItems'
 import { useRegisterForm } from '../hooks/useRegisterForm'
+import { addYearsToDateValue, getTodayDateValue } from '../lib/dateValidation'
 import { categories, locations } from '../lib/lostItemOptions'
 import styles from './RegisterPage.module.css'
 
@@ -17,6 +18,9 @@ export function RegisterPage() {
   const { addItem } = useLostItems()
   const { values, updateField, selectPhoto, reset } = useRegisterForm()
   const navigate = useNavigate()
+  const today = getTodayDateValue()
+  const earliestDate = addYearsToDateValue(today, -1)
+  const latestRetentionDate = addYearsToDateValue(today, 1)
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -52,6 +56,8 @@ export function RegisterPage() {
           </FormField>
           <FormField label="拾った日" required>
             <input
+              max={today}
+              min={earliestDate}
               onChange={(event) => updateField('foundDate', event.target.value)}
               required
               type="date"
@@ -104,6 +110,8 @@ export function RegisterPage() {
           </FormField>
           <FormField label="保管期限">
             <input
+              max={latestRetentionDate}
+              min={values.foundDate || earliestDate}
               onChange={(event) => updateField('retentionDate', event.target.value)}
               type="date"
               value={values.retentionDate}
