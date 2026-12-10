@@ -1,4 +1,4 @@
-import { validateLostItemDates } from './dateValidation'
+import { isValidDateValue } from './dateValidation'
 
 export type LostItem = {
   name: string
@@ -51,7 +51,10 @@ export function isRegisteredItem(value: unknown): value is RegisteredItem {
   ) {
     const item = value as Record<string, unknown>
     const retentionDate = typeof item.retentionDate === 'string' ? item.retentionDate : ''
-    return validateLostItemDates(item.foundDate as string, retentionDate).valid
+    return (
+      isValidDateValue(item.foundDate as string) &&
+      (!retentionDate || isValidDateValue(retentionDate))
+    )
   }
   return false
 }
