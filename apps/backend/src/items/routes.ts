@@ -4,6 +4,7 @@ import type { ZodType } from 'zod'
 import { createR2ImageStore, type ImageStore } from '../images/image-store'
 import { createItemRepository, toItemChanges, type Category } from './item-repository'
 import { createItemSchema, updateItemSchema, type VerificationLevel } from './item-schema'
+import { validateItemDates } from './date-validation'
 
 type Env = { Bindings: CloudflareBindings }
 
@@ -48,6 +49,15 @@ export const itemRoutes = new Hono<Env>()
   })
   .post('/', jsonBody(createItemSchema), async (c) => {
     const input = c.req.valid('json')
+    const dateValidation = validateItemDates(input.found_on, input.retention_until ?? '')
+    if (!dateValidation.valid) {
+      return c.json({
+        error: 'invalid_date',
+        field: dateValidation.field,
+        message: dateValidation.message,
+      }, 400)
+    }
+
     const repository = createItemRepository(c.env.DB)
 
     const category = await repository.findCategory(input.category_id)
@@ -70,6 +80,18 @@ export const itemRoutes = new Hono<Env>()
 
     const current = await repository.find(c.req.param('id'))
     if (!current) return c.json({ error: 'not_found' }, 404)
+
+    const dateValidation = validateItemDates(
+      input.found_on ?? current.found_on,
+      input.retention_until === undefined ? current.retention_until ?? '' : input.retention_until ?? '',
+    )
+    if (!dateValidation.valid) {
+      return c.json({
+        error: 'invalid_date',
+        field: dateValidation.field,
+        message: dateValidation.message,
+      }, 400)
+    }
 
     const category = await repository.findCategory(input.category_id ?? current.category_id)
     if (!category) return invalid(c, 'category_not_found')
