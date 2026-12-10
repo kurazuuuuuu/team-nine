@@ -1,7 +1,9 @@
 import { useState, type ReactNode } from 'react'
 import { LostItemsContext } from '../hooks/useLostItems'
 import type { NewLostItem, RegisteredItem } from '../lib/lostItem'
+import { readDemoMode } from '../lib/demoMode'
 import { loadLostItems, saveLostItems } from '../lib/lostItemStorage'
+import { mockLostItems } from '../lib/mockLostItems'
 
 type StoredItems = {
   items: RegisteredItem[]
@@ -21,11 +23,13 @@ function readStoredItems(): StoredItems {
 }
 
 export function LostItemsProvider({ children }: { children: ReactNode }) {
-  const [{ items, error }, setStoredItems] = useState(readStoredItems)
+  const [{ items: storedItems, error }, setStoredItems] = useState(readStoredItems)
+  const [isDemoMode] = useState(() => readDemoMode(window.location.search))
+  const items = isDemoMode ? [...storedItems, ...mockLostItems] : storedItems
 
   async function addItem(newItem: NewLostItem) {
     try {
-      const updatedItems = [{ ...newItem, id: crypto.randomUUID(), registeredAt: new Date().toISOString() }, ...items]
+      const updatedItems = [{ ...newItem, id: crypto.randomUUID(), registeredAt: new Date().toISOString() }, ...storedItems]
       saveLostItems(updatedItems)
       setStoredItems({ items: updatedItems, error: '' })
       return true
