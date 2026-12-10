@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import { imageRoutes } from './images/routes'
 import { itemRoutes } from './items/routes'
+import { userRoutes } from './users/routes'
 
 const app = new Hono<{ Bindings: CloudflareBindings }>()
   .basePath('/api')
@@ -10,6 +11,7 @@ const app = new Hono<{ Bindings: CloudflareBindings }>()
   })
   .route('/images', imageRoutes)
   .route('/items', itemRoutes)
+  .route('/users', userRoutes)
 
 export type AppType = typeof app
 
