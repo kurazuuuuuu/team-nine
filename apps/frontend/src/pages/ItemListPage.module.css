@@ -1,111 +1,106 @@
-.card {
-  composes: surface from '../styles/surface.module.css';
-  padding: 30px 34px 28px;
+.section {
+  min-width: 0;
 }
 
 .heading {
   display: flex;
-  align-items: end;
-  justify-content: space-between;
-  margin-bottom: 20px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 16px;
 }
 
 .heading h2 {
   margin: 0;
-  color: #26372e;
-  font-size: 17px;
-  font-weight: 750;
+  color: #24352d;
+  font-size: 18px;
+  font-weight: 700;
 }
 
 .heading p {
-  margin: 5px 0 0;
-  color: #89918b;
-  font-size: 12px;
-}
-
-.sort {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 10px;
-  border-radius: 6px;
-  background: #f3f5f2;
-  color: #56645a;
-  font-size: 11px;
-  font-weight: 650;
-}
-
-.sort span {
-  color: #31704a;
-  font-size: 15px;
+  margin: 0;
+  color: #5f6b63;
+  font-size: 14px;
 }
 
 .controls {
   display: flex;
-  align-items: end;
-  gap: 12px;
-  margin-bottom: 20px;
-  padding: 14px;
-  border: 1px solid #edf0ec;
-  border-radius: 9px;
-  background: #fafbf9;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid #e3e8e3;
+  border-radius: 12px;
+  background: #f7f9f6;
 }
 
 .control {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  color: #69766d;
-  font-size: 11px;
+  color: #3d4c43;
+  font-size: 13px;
   font-weight: 700;
 }
 
-.control select,
-.control input {
-  min-height: 38px;
-  padding: 8px 10px;
-  border: 1px solid #dfe5df;
-  border-radius: 7px;
+.control select {
+  min-width: 170px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid #848f87;
+  border-radius: 8px;
   background: #fff;
-  color: #34443a;
-  font-size: 12px;
+  color: #24352d;
+  font-size: 16px;
 }
 
-.control select {
-  min-width: 150px;
+.control select:focus-visible {
+  outline: 3px solid #34764d;
+  outline-offset: 2px;
 }
 
 .dateRange {
   display: flex;
-  align-items: end;
+  flex-wrap: wrap;
+  align-items: flex-end;
   gap: 8px;
 }
 
 .rangeSeparator {
-  padding-bottom: 10px;
-  color: #89918b;
-  font-size: 12px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: #5f6b63;
+  font-size: 14px;
 }
 
 .clear,
 .clearEmpty {
-  min-height: 38px;
+  min-height: 44px;
   border: 0;
-  border-radius: 7px;
-  background: #edf4ef;
-  color: #356847;
-  font-size: 12px;
+  border-radius: 8px;
+  background: #edf4ee;
+  color: #3f6f4c;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
 
+.clear:focus-visible,
+.clearEmpty:focus-visible {
+  outline: 3px solid #34764d;
+  outline-offset: 2px;
+}
+
 .clear {
   margin-left: auto;
-  padding: 0 12px;
+  padding: 0 16px;
 }
 
 .clearEmpty {
-  margin-top: 14px;
+  margin-top: 16px;
   padding: 0 16px;
 }
 
@@ -114,9 +109,10 @@
   align-items: center;
   flex-direction: column;
   padding: 48px 20px;
-  border: 1px dashed #d9e0d9;
-  border-radius: 11px;
-  color: #7d867f;
+  border: 1px dashed #dde3dd;
+  border-radius: 12px;
+  background: #fff;
+  color: #3d4c43;
   text-align: center;
 }
 
@@ -127,63 +123,62 @@
   place-items: center;
   margin-bottom: 12px;
   border-radius: 50%;
-  background: #f1f5f1;
-  color: #66836d;
-  font-size: 29px;
+  background: #edf4ee;
+  color: #3f6f4c;
+  font-size: 28px;
   line-height: 1;
 }
 
 .empty p {
   margin: 0;
-  font-size: 13px;
-  font-weight: 650;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .empty > span:last-child {
   margin-top: 6px;
-  color: #9aa29c;
-  font-size: 11px;
-}
-
-.action {
-  margin-top: 20px;
+  color: #5f6b63;
+  font-size: 13px;
 }
 
 .list {
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr));
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-@media (max-width: 640px) {
-  .card {
-    padding: 24px 19px 20px;
-  }
+.list > li {
+  min-width: 0;
+}
 
+@media (max-width: 640px) {
   .controls {
     align-items: stretch;
     flex-direction: column;
   }
 
   .dateRange {
-    align-items: end;
+    flex-wrap: nowrap;
+  }
+
+  .dateRange > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .dateRange > .rangeSeparator {
+    flex: 0 0 auto;
   }
 
   .control,
-  .control select,
-  .control input {
+  .control select {
     width: 100%;
   }
 
   .clear {
     margin-left: 0;
-  }
-}
-
-@media (max-width: 380px) {
-  .card {
-    padding: 21px 15px 17px;
   }
 }

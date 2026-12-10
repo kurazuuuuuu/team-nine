@@ -1,13 +1,12 @@
 .eyebrow {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 7px;
-  margin: 0 0 11px;
-  color: #548064;
-  font-size: 12px;
-  font-weight: 750;
-  letter-spacing: 0.06em;
+  margin: 0 0 6px;
+  color: #3f6f4c;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .eyebrow span {

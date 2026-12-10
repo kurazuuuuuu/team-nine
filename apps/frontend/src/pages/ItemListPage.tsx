@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useLocation } from 'react-router'
-import { ButtonLink } from '../components/Button'
+import { DateFilterField } from '../components/DateFilterField'
 import { ItemCard } from '../components/ItemCard'
 import { LostItemsError } from '../components/LostItemsError'
 import { Message } from '../components/Message'
@@ -63,18 +63,16 @@ export function ItemListPage() {
 
   return (
     <>
-      <PageIntro title="落とし物を探す" copy="届けられた落とし物を一覧で確認できます。" />
+      <PageIntro title="落とし物を探す" />
       <LostItemsError />
-      <section className={styles.card} aria-label="落とし物一覧">
+      <section className={styles.section} aria-label="落とし物一覧">
         <div className={styles.heading}>
-          <div>
-            <h2>最近届けられたもの</h2>
-            <p>
-              {hasDateFilter
-                ? `${items.length}件中 ${filteredItems.length}件`
-                : `${items.length}件の落とし物`}
-            </p>
-          </div>
+          <h2>最近届けられたもの</h2>
+          <p>
+            {hasDateFilter
+              ? `${items.length}件中 ${filteredItems.length}件`
+              : `${items.length}件の落とし物`}
+          </p>
         </div>
         <div className={styles.controls} aria-label="並び替えと絞り込み">
           <label className={styles.control}>
@@ -86,15 +84,9 @@ export function ItemListPage() {
             </select>
           </label>
           <div className={styles.dateRange}>
-            <label className={styles.control}>
-              <span>拾った期間（開始）</span>
-              <input type="date" value={startDate} onChange={(event) => setStartDate(event.target.value)} />
-            </label>
+            <DateFilterField label="拾った期間（開始）" value={startDate} onChange={setStartDate} />
             <span className={styles.rangeSeparator} aria-hidden="true">〜</span>
-            <label className={styles.control}>
-              <span>拾った期間（終了）</span>
-              <input type="date" value={endDate} onChange={(event) => setEndDate(event.target.value)} />
-            </label>
+            <DateFilterField label="拾った期間（終了）" value={endDate} onChange={setEndDate} />
           </div>
           {hasDateFilter && (
             <button className={styles.clear} type="button" onClick={clearDateFilter}>
@@ -122,9 +114,6 @@ export function ItemListPage() {
             <span>落とし物が登録されると、ここに表示されます。</span>
           </div>
         )}
-        <ButtonLink className={styles.action} to="/register">
-          落とし物を登録する <span aria-hidden="true">→</span>
-        </ButtonLink>
       </section>
     </>
   )

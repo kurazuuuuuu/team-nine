@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { ChevronLeft } from 'lucide-react'
 import { Link } from 'react-router'
 import { Eyebrow } from '../components/Eyebrow'
 import { Page } from '../components/Page'
@@ -19,7 +20,6 @@ export function LoginPage() {
       <section className={styles.panel} aria-labelledby="login-title">
         <Eyebrow>施設職員・学生向け</Eyebrow>
         <h1 id="login-title">ログイン</h1>
-        <p className={styles.copy}>アカウント情報を入力してください。</p>
 
         <form className={styles.form} onSubmit={handleSubmit}>
           <label htmlFor="email">メールアドレス</label>
@@ -46,7 +46,10 @@ export function LoginPage() {
           {notice && <p className={styles.notice} role="status">{notice}</p>}
         </form>
 
-        <Link className={styles.back} to="/">落とし物一覧に戻る</Link>
+        <Link className={styles.back} to="/">
+          <ChevronLeft aria-hidden="true" size={18} />
+          落とし物一覧に戻る
+        </Link>
       </section>
     </Page>
   )

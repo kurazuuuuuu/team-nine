@@ -1,8 +1,7 @@
 .surface {
-  width: min(760px, 100%);
-  margin: 0 auto;
-  border: 1px solid #e9ece8;
+  width: min(880px, 100%);
+  margin: 0;
+  border: 1px solid #e3e8e3;
   border-radius: 16px;
   background: #fff;
-  box-shadow: 0 12px 36px rgb(34 54 42 / 5%);
 }

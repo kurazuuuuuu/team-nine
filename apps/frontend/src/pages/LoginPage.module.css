@@ -1,67 +1,67 @@
 .panel {
   width: min(440px, 100%);
-  margin: 72px auto;
-  border: 1px solid #e8e8e4;
+  margin: 48px auto 0;
+  border: 1px solid #e3e8e3;
   border-radius: 16px;
-  padding: 36px;
-  box-shadow: 0 12px 36px rgb(35 51 45 / 6%);
+  padding: 32px;
+  background: #fff;
 }
 
 .panel h1 {
-  margin: 0;
+  margin: 0 0 16px;
   color: #24352d;
   font-size: 28px;
-  letter-spacing: -0.04em;
-}
-
-.copy {
-  margin: 10px 0 28px;
-  color: #737d76;
-  font-size: 14px;
+  font-weight: 700;
 }
 
 .form {
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 
 .form label {
-  margin-top: 8px;
-  color: #34443a;
-  font-size: 13px;
+  margin-top: 6px;
+  color: #24352d;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .form input {
   width: 100%;
-  min-height: 46px;
-  border: 1px solid #d9e0d9;
+  min-height: 48px;
+  border: 1px solid #848f87;
   border-radius: 8px;
-  padding: 0 12px;
-  color: #26372e;
+  padding: 0 14px;
+  background: #fff;
+  color: #24352d;
   font: inherit;
+  font-size: 16px;
+}
+
+.form input::placeholder {
+  color: #66716a;
 }
 
 .form input:focus {
-  border-color: #548064;
-  outline: 3px solid #dcece1;
+  border-color: #34764d;
 }
 
 .submit {
-  min-height: 46px;
-  margin-top: 14px;
+  min-height: 48px;
+  margin-top: 16px;
   border: 0;
   border-radius: 8px;
-  background: #31704a;
+  background: #34764d;
   color: #fff;
   font: inherit;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   transition: background-color 160ms ease;
 }
 
 .submit:hover {
-  background: #285d3d;
+  background: #28643f;
 }
 
 .notice {
@@ -69,16 +69,19 @@
   border-radius: 8px;
   background: #f3f5f2;
   padding: 12px;
-  color: #56645a;
-  font-size: 13px;
+  color: #3d4c43;
+  font-size: 14px;
 }
 
 .back {
-  display: inline-block;
-  margin-top: 24px;
-  color: #548064;
-  font-size: 13px;
-  font-weight: 600;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 16px;
+  color: #3f6f4c;
+  font-size: 14px;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -88,7 +91,7 @@
 
 @media (max-width: 640px) {
   .panel {
-    margin: 40px auto;
-    padding: 28px 22px;
+    margin: 32px auto 0;
+    padding: 24px 20px;
   }
 }

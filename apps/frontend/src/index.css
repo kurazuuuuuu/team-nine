@@ -1,6 +1,6 @@
 :root {
   font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', system-ui, sans-serif;
-  color: #435149;
+  color: #3d4c43;
   background: #fbfcfa;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -22,9 +22,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  background:
-    radial-gradient(ellipse at 50% 0, rgb(234 243 234 / 56%), transparent 36rem),
-    #fbfcfa;
+  background: #fbfcfa;
 }
 
 button,
@@ -35,13 +33,13 @@ textarea {
   font: inherit;
 }
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 3px solid rgb(74 133 91 / 35%);
+:focus-visible {
+  outline: 3px solid #34764d;
   outline-offset: 2px;
+}
+
+::placeholder {
+  color: #66716a;
 }
 
 ::selection {

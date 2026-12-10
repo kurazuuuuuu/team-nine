@@ -2,22 +2,31 @@ import { useState, type ReactNode } from 'react'
 import { RegisterFormContext } from '../hooks/useRegisterForm'
 import type { LostItem, NewLostItem } from '../lib/lostItem'
 
-const initialValues: NewLostItem = {
-  name: '',
-  category: '',
-  foundDate: '',
-  location: '',
-  details: '',
-  description: '',
-  contact: '',
-  retentionDate: '',
-  pickupRequirements: '',
-  photoName: '',
-  photoDataUrl: '',
+function todayDateString() {
+  const now = new Date()
+  const month = String(now.getMonth() + 1).padStart(2, '0')
+  const day = String(now.getDate()).padStart(2, '0')
+  return `${now.getFullYear()}-${month}-${day}`
+}
+
+function createInitialValues(): NewLostItem {
+  return {
+    name: '',
+    category: '',
+    foundDate: todayDateString(),
+    location: '',
+    details: '',
+    description: '',
+    contact: '',
+    retentionDate: '',
+    pickupRequirements: '',
+    photoName: '',
+    photoDataUrl: '',
+  }
 }
 
 export function RegisterFormProvider({ children }: { children: ReactNode }) {
-  const [values, setValues] = useState(initialValues)
+  const [values, setValues] = useState(createInitialValues)
 
   function updateField(field: keyof LostItem, value: string) {
     setValues((current) => ({ ...current, [field]: value }))
@@ -40,7 +49,7 @@ export function RegisterFormProvider({ children }: { children: ReactNode }) {
   }
 
   function reset() {
-    setValues(initialValues)
+    setValues(createInitialValues())
   }
 
   return <RegisterFormContext value={{ values, updateField, selectPhoto, reset }}>{children}</RegisterFormContext>

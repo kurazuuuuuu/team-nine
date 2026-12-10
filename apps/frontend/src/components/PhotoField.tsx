@@ -1,3 +1,4 @@
+import { Plus } from 'lucide-react'
 import { FormField } from './FormField'
 import styles from './PhotoField.module.css'
 
@@ -21,7 +22,9 @@ export function PhotoField({ photoName, onSelect }: PhotoFieldProps) {
           onChange={(event) => onSelect(event.target.files?.[0])}
           type="file"
         />
-        <span className={styles.icon} aria-hidden="true">＋</span>
+        <span className={styles.icon}>
+          <Plus aria-hidden="true" size={20} />
+        </span>
         <span className={styles.text}>
           <strong>{photoName || '写真を追加する'}</strong>
           <span>{photoName ? '別の写真を選ぶ' : 'クリックして画像を選択'}</span>
