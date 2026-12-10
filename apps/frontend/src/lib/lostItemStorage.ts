@@ -1,10 +1,11 @@
 import { isRegisteredItem, type RegisteredItem } from './lostItem'
+import { mockLostItems } from './mockLostItems'
 
 const storageKey = 'campus-lost-items'
 
 export function loadLostItems(): RegisteredItem[] {
   const savedItems = window.localStorage.getItem(storageKey)
-  if (!savedItems) return []
+  if (!savedItems) return mockLostItems
 
   const parsedItems: unknown = JSON.parse(savedItems)
   if (!Array.isArray(parsedItems) || !parsedItems.every(isRegisteredItem)) {
