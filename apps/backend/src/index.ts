@@ -3,7 +3,7 @@ import { imageRoutes } from './images/routes'
 import { itemRoutes } from './items/routes'
 import { userRoutes } from './users/routes'
 
-const app = new Hono<{ Bindings: CloudflareBindings }>()
+const app = new Hono<{ Bindings: Env }>()
   .basePath('/api')
   .get('/health', async (c) => {
     const db = await c.env.DB.prepare('SELECT 1 AS ok').first<{ ok: number }>()

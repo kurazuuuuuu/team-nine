@@ -35,9 +35,9 @@ pnpm dev          # FE: http://localhost:5173 / BE: http://localhost:8787
 | パス | 内容 |
 | --- | --- |
 | `apps/frontend` | Vite + React + TypeScript。`/api` は BE にプロキシ |
-| `apps/backend` | Hono on Cloudflare Workers + D1(binding: `DB`) + R2(binding: `IMAGES`)。マイグレーションは `apps/backend/migrations`。ローカルでは D1・R2 とも `.wrangler/state` に保存される |
+| `apps/backend` | Hono on Cloudflare Workers + D1(binding: `DB`) + R2(binding: `IMAGES`)。マイグレーションは `apps/backend/migrations`。設定は `cloudflare.config.ts`（Cloudflare CLI `cf`）。ローカルでは D1・R2 とも `.cloudflare/state` に保存される |
 
-`apps/backend/wrangler.jsonc` を変更したら `pnpm --filter backend cf-typegen` で型を再生成する。
+`apps/backend/cloudflare.config.ts` を変更したら `pnpm --filter backend cf-typegen`（`cf workers types`）で型を再生成する。デプロイ前に本番 D1 の作成と `cloudflare.config.ts` の `id` 差し替え、R2 バケットの作成が必要。
 
 ### フロントエンドの構成
 

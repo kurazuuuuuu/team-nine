@@ -5,7 +5,7 @@ const maxImageBytes = 5 * 1024 * 1024
 
 const imageKeyPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 
-export const imageRoutes = new Hono<{ Bindings: CloudflareBindings }>()
+export const imageRoutes = new Hono<{ Bindings: Env }>()
   .post('/', async (c) => {
     const contentType = c.req.header('Content-Type')?.split(';')[0].trim().toLowerCase() ?? ''
     if (!isImageContentType(contentType)) {
