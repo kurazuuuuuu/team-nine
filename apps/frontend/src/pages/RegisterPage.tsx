@@ -103,7 +103,7 @@ export function RegisterPage() {
         <FormDivider />
 
         <FormSection step={3} title="保管・受け取り情報" copy="預け先と期限、受け取りに必要なことを入力してください。">
-          <FormField label="預け先・連絡先">
+          <FormField label="預け先">
             <input
               maxLength={120}
               onChange={(event) => updateField('contact', event.target.value)}
