@@ -29,15 +29,15 @@ HTML, JS(TSでも可), CSS
 ```sh
 pnpm install
 pnpm db:migrate   # ローカルD1にマイグレーションを適用
-pnpm dev          # FE: http://localhost:5173 / BE: http://localhost:8787
+pnpm dev          # http://localhost:5173（FE + API を Cloudflare Vite プラグインで一体起動）
 ```
 
 | パス | 内容 |
 | --- | --- |
-| `apps/frontend` | Vite + React + TypeScript。`/api` は BE にプロキシ |
-| `apps/backend` | Hono on Cloudflare Workers + D1(binding: `DB`) + R2(binding: `IMAGES`)。マイグレーションは `apps/backend/migrations`。ローカルでは D1・R2 とも `.wrangler/state` に保存される |
+| `apps/frontend` | Vite + React + TypeScript。Cloudflare Vite プラグインで Worker と静的アセットを一体ビルド・配信。`cf` の設定は `apps/frontend/cloudflare.config.ts` |
+| `apps/backend` | Hono on Cloudflare Workers + D1(binding: `DB`) + R2(binding: `IMAGES`)。マイグレーションは `apps/backend/migrations`。ローカルでは D1・R2 とも `apps/frontend/.cloudflare/state` に保存される |
 
-`apps/backend/wrangler.jsonc` を変更したら `pnpm --filter backend cf-typegen` で型を再生成する。
+`apps/frontend/cloudflare.config.ts` を変更したら `pnpm --filter frontend cf-typegen`（`cf workers types`）で型を再生成する。デプロイは `pnpm deploy`（`cf deploy`）。本番 URL は https://team-nine.krz-tech.net 。D1(`team-nine`)・R2(`team-nine-images`) は作成済み。
 
 ### フロントエンドの構成
 

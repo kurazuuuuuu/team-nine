@@ -5,7 +5,7 @@ import { hashPassword, verifyPassword } from './password'
 import { createUserRepository } from './user-repository'
 import { createUserSchema, updateUserSchema, type User } from './user-schema'
 
-type Env = { Bindings: CloudflareBindings }
+type AppEnv = { Bindings: Env }
 
 function jsonBody<T extends ZodType>(schema: T) {
   return zValidator('json', schema, (result, c) => {
@@ -13,7 +13,7 @@ function jsonBody<T extends ZodType>(schema: T) {
   })
 }
 
-async function authenticatedUser(c: Context<Env>): Promise<User | null> {
+async function authenticatedUser(c: Context<AppEnv>): Promise<User | null> {
   const authorization = c.req.header('Authorization')
   if (!authorization?.startsWith('Basic ')) return null
   let email: string
@@ -38,12 +38,12 @@ async function authenticatedUser(c: Context<Env>): Promise<User | null> {
   return publicUser
 }
 
-function unauthorized(c: Context<Env>) {
+function unauthorized(c: Context<AppEnv>) {
   c.header('WWW-Authenticate', 'Basic realm="users", charset="UTF-8"')
   return c.json({ error: 'unauthorized' }, 401)
 }
 
-export const userRoutes = new Hono<Env>()
+export const userRoutes = new Hono<AppEnv>()
   .post('/', jsonBody(createUserSchema), async (c) => {
     const input = c.req.valid('json')
     const passwordHash = await hashPassword(input.password)

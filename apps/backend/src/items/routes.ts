@@ -6,7 +6,7 @@ import { createItemRepository, toItemChanges, type Category } from './item-repos
 import { createItemSchema, updateItemSchema, type VerificationLevel } from './item-schema'
 import { validateItemDates } from './date-validation'
 
-type Env = { Bindings: CloudflareBindings }
+type AppEnv = { Bindings: Env }
 
 function jsonBody<T extends ZodType>(schema: T) {
   return zValidator('json', schema, (result, c) => {
@@ -33,11 +33,11 @@ async function discardImage(images: ImageStore, key: string | null) {
   }
 }
 
-function invalid(c: Context<Env>, error: string) {
+function invalid(c: Context<AppEnv>, error: string) {
   return c.json({ error }, 400)
 }
 
-export const itemRoutes = new Hono<Env>()
+export const itemRoutes = new Hono<AppEnv>()
   .get('/', async (c) => {
     const items = await createItemRepository(c.env.DB).listStored()
     return c.json({ items })

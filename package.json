@@ -6,8 +6,9 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "pnpm --parallel -r dev",
-    "build": "pnpm -r build",
-    "db:migrate": "pnpm --filter backend db:migrate"
+    "dev": "pnpm --filter frontend dev",
+    "build": "pnpm --filter frontend build",
+    "deploy": "pnpm --filter frontend deploy",
+    "db:migrate": "pnpm --filter frontend db:migrate"
   }
 }
