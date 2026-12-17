@@ -1,12 +1,17 @@
 import { bindings, defineConfig } from "cf/config";
 
-import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+import * as entrypoint from "../backend/src/index.ts" with { type: "cf-worker" };
 
 export default defineConfig({
 	worker: {
 		name: "team-nine-backend",
 		compatibilityDate: "2026-12-03",
 		entrypoint,
+		assets: {
+			notFoundHandling: "single-page-application",
+			runWorkerFirst: ["/api/*"],
+		},
+		domains: ["team-nine.krz-tech.net"],
 		env: {
 			DB: bindings.d1({
 				name: "team-nine",

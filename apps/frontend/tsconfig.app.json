@@ -23,5 +23,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "../backend/.cloudflare/types/index.d.ts"]
+  "include": ["src", ".cloudflare/types/index.d.ts"]
 }

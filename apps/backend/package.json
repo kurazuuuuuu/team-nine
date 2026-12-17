@@ -7,12 +7,7 @@
     }
   },
   "scripts": {
-    "dev": "cf dev",
-    "build": "cf build",
-    "deploy": "cf deploy",
-    "cf-typegen": "cf workers types",
-    "db:migrate": "cf d1 migrations apply 2885f40e-957d-487d-b75e-39ead1210207 --local --dir migrations",
-    "typecheck": "cf workers types && tsc --noEmit"
+    "typecheck": "pnpm --filter frontend cf-typegen && tsc --noEmit"
   },
   "dependencies": {
     "@hono/zod-validator": "^0.9.1",
@@ -20,10 +15,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^2.0.3",
-    "cf": "^1.1.0",
-    "typescript": "~7.0.2",
-    "vite": "^8.4.0"
+    "typescript": "~7.0.2"
   },
   "private": true
 }
