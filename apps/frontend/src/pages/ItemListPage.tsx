@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { useLocation } from 'react-router'
+import { useLocation, useNavigationType } from 'react-router'
 import { DateFilterField } from '../components/DateFilterField'
 import { ItemCard } from '../components/ItemCard'
 import { LostItemsError } from '../components/LostItemsError'
@@ -28,6 +28,7 @@ function categoryRank(category: string) {
 export function ItemListPage() {
   const { items } = useLostItems()
   const { state } = useLocation()
+  const showRegistrationSuccess = useNavigationType() === 'PUSH' && state?.registered === true
   const [sortOrder, setSortOrder] = useState<SortOrder>('registered')
   const [startDate, setStartDate] = useState('')
   const [endDate, setEndDate] = useState('')
@@ -94,7 +95,7 @@ export function ItemListPage() {
             </button>
           )}
         </div>
-        {state?.registered && <Message tone="success">落とし物を登録し、一覧に追加しました。</Message>}
+        {showRegistrationSuccess && <Message tone="success">落とし物を登録し、一覧に追加しました。</Message>}
         {filteredItems.length > 0 ? (
           <ul className={styles.list}>
             {filteredItems.map((item) => <li key={item.id}><ItemCard item={item} /></li>)}
