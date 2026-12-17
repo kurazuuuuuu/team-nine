@@ -15,4 +15,6 @@ const app = new Hono<{ Bindings: Env }>()
 
 export type AppType = typeof app
 
+export type { Item as ApiItem } from './items/item-schema'
+
 export default app

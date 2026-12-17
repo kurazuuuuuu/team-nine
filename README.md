@@ -39,6 +39,16 @@ pnpm dev          # http://localhost:5173（FE + API を Cloudflare Vite プラ�
 
 `apps/frontend/cloudflare.config.ts` を変更したら `pnpm --filter frontend cf-typegen`（`cf workers types`）で型を再生成する。デプロイは `pnpm deploy`（`cf deploy`）。本番 URL は https://team-nine.krz-tech.net 。D1(`team-nine`)・R2(`team-nine-images`) は作成済み。
 
+### API の接続先
+
+フロントエンドはビルド時に `VITE_API_BASE_URL` を参照して API の接続先を決める。省略時は同一オリジン（`/api`）に接続する。
+
+```sh
+VITE_API_BASE_URL=https://example.com pnpm build
+```
+
+ローカル開発では `.env.local` などに設定してもよい（`apps/frontend/.env.example` 参照）。
+
 ### フロントエンドの構成
 
 `apps/frontend/src` は役割ごとに分ける。

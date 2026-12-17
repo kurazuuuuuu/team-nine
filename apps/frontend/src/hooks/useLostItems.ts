@@ -3,8 +3,12 @@ import type { NewLostItem, RegisteredItem } from '../lib/lostItem'
 
 export type LostItems = {
   items: RegisteredItem[]
+  isLoading: boolean
+  busy: boolean
   error: string
-  addItem: (newItem: NewLostItem) => Promise<boolean>
+  addItem: (newItem: NewLostItem, photoFile: File | null) => Promise<boolean>
+  updateItem: (id: string, newItem: NewLostItem, photoFile: File | null) => Promise<boolean>
+  deleteItem: (id: string) => Promise<boolean>
 }
 
 export const LostItemsContext = createContext<LostItems | null>(null)

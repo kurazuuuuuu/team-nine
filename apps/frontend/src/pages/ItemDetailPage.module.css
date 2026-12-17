@@ -127,6 +127,37 @@
   overflow-wrap: anywhere;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.edit {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+.delete {
+  min-height: 44px;
+  padding: 0 18px;
+  background: #a5483a;
+  font-size: 14px;
+}
+
+.delete:hover {
+  background: #8c3a2e;
+}
+
+.loading {
+  margin: 32px 0;
+  color: #5f6b63;
+  font-size: 14px;
+  text-align: center;
+}
+
 .pickup {
   border-color: #cfe0d2;
   background: #f3f8f3;

@@ -23,3 +23,9 @@
 .button:hover {
   background: #28643f;
 }
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
