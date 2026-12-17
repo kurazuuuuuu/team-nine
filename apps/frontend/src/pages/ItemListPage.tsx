@@ -26,9 +26,11 @@ function categoryRank(category: string) {
 }
 
 export function ItemListPage() {
-  const { items } = useLostItems()
+  const { items, isLoading, error } = useLostItems()
   const { state } = useLocation()
-  const showRegistrationSuccess = useNavigationType() === 'PUSH' && state?.registered === true
+  const navigationType = useNavigationType()
+  const showRegistrationSuccess = navigationType === 'PUSH' && state?.registered === true
+  const showDeletedSuccess = navigationType === 'PUSH' && state?.deleted === true
   const [sortOrder, setSortOrder] = useState<SortOrder>('registered')
   const [startDate, setStartDate] = useState('')
   const [endDate, setEndDate] = useState('')
@@ -96,7 +98,10 @@ export function ItemListPage() {
           )}
         </div>
         {showRegistrationSuccess && <Message tone="success">落とし物を登録し、一覧に追加しました。</Message>}
-        {filteredItems.length > 0 ? (
+        {showDeletedSuccess && <Message tone="success">落とし物を削除しました。</Message>}
+        {isLoading && items.length === 0 ? (
+          <p className={styles.loading} role="status">落とし物を読み込んでいます…</p>
+        ) : filteredItems.length > 0 ? (
           <ul className={styles.list}>
             {filteredItems.map((item) => <li key={item.id}><ItemCard item={item} /></li>)}
           </ul>
@@ -108,7 +113,7 @@ export function ItemListPage() {
               絞り込みを解除
             </button>
           </div>
-        ) : (
+        ) : error ? null : (
           <div className={styles.empty}>
             <span className={styles.emptyIcon} aria-hidden="true">⌕</span>
             <p>現在、登録されている落とし物はありません。</p>

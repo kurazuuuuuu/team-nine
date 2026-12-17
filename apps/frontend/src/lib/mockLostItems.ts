@@ -3,6 +3,7 @@ import type { RegisteredItem } from './lostItem'
 export const mockLostItems: RegisteredItem[] = [
   {
     id: 'mock-black-wallet',
+    imageKey: null,
     name: '黒い二つ折り財布',
     category: '財布・貴重品',
     foundDate: '2026-11-28',
@@ -18,6 +19,7 @@ export const mockLostItems: RegisteredItem[] = [
   },
   {
     id: 'mock-blue-parka',
+    imageKey: null,
     name: '青色のウインドブレーカー',
     category: '衣類・傘',
     foundDate: '2026-10-17',
@@ -33,6 +35,7 @@ export const mockLostItems: RegisteredItem[] = [
   },
   {
     id: 'mock-wireless-earbuds',
+    imageKey: null,
     name: '白いワイヤレスイヤホン',
     category: '電子機器',
     foundDate: '2026-09-23',
@@ -48,6 +51,7 @@ export const mockLostItems: RegisteredItem[] = [
   },
   {
     id: 'mock-silver-umbrella',
+    imageKey: null,
     name: '銀色の折りたたみ傘',
     category: 'その他',
     foundDate: '2026-12-03',
@@ -63,6 +67,7 @@ export const mockLostItems: RegisteredItem[] = [
   },
   {
     id: 'mock-key-ring',
+    imageKey: null,
     name: '黒いキーホルダーと鍵',
     category: '鍵・カード',
     foundDate: '2026-08-30',
@@ -78,6 +83,7 @@ export const mockLostItems: RegisteredItem[] = [
   },
   {
     id: 'mock-notebook',
+    imageKey: null,
     name: '紺色のリングノート',
     category: '文房具・書籍',
     foundDate: '2026-07-14',
@@ -93,6 +99,7 @@ export const mockLostItems: RegisteredItem[] = [
   },
   {
     id: 'mock-brown-pass-case',
+    imageKey: null,
     name: '茶色のパスケース',
     category: '財布・貴重品',
     foundDate: '2026-12-08',
@@ -108,6 +115,7 @@ export const mockLostItems: RegisteredItem[] = [
   },
   {
     id: 'mock-red-umbrella',
+    imageKey: null,
     name: '赤い一本傘',
     category: '衣類・傘',
     foundDate: '2026-12-01',
@@ -123,6 +131,7 @@ export const mockLostItems: RegisteredItem[] = [
   },
   {
     id: 'mock-tablet',
+    imageKey: null,
     name: 'シルバーのタブレット',
     category: '電子機器',
     foundDate: '2026-11-19',
@@ -138,6 +147,7 @@ export const mockLostItems: RegisteredItem[] = [
   },
   {
     id: 'mock-pencil-case',
+    imageKey: null,
     name: '黄色のペンケース',
     category: '文房具・書籍',
     foundDate: '2026-11-07',
@@ -153,6 +163,7 @@ export const mockLostItems: RegisteredItem[] = [
   },
   {
     id: 'mock-student-card',
+    imageKey: null,
     name: '学生証入りカードケース',
     category: '鍵・カード',
     foundDate: '2026-10-29',
@@ -168,6 +179,7 @@ export const mockLostItems: RegisteredItem[] = [
   },
   {
     id: 'mock-tote-bag',
+    imageKey: null,
     name: '紺色のトートバッグ',
     category: 'その他',
     foundDate: '2026-10-12',
@@ -183,6 +195,7 @@ export const mockLostItems: RegisteredItem[] = [
   },
   {
     id: 'mock-smartphone',
+    imageKey: null,
     name: '黒いスマートフォン',
     category: '電子機器',
     foundDate: '2026-09-30',
@@ -198,6 +211,7 @@ export const mockLostItems: RegisteredItem[] = [
   },
   {
     id: 'mock-scarf',
+    imageKey: null,
     name: '白と青のチェックマフラー',
     category: '衣類・傘',
     foundDate: '2026-09-18',
@@ -213,6 +227,7 @@ export const mockLostItems: RegisteredItem[] = [
   },
   {
     id: 'mock-thin-wallet',
+    imageKey: null,
     name: '薄いカード入れ',
     category: '財布・貴重品',
     foundDate: '2026-09-02',
@@ -228,6 +243,7 @@ export const mockLostItems: RegisteredItem[] = [
   },
   {
     id: 'mock-mechanics-book',
+    imageKey: null,
     name: '力学の教科書',
     category: '文房具・書籍',
     foundDate: '2026-08-21',
@@ -243,6 +259,7 @@ export const mockLostItems: RegisteredItem[] = [
   },
   {
     id: 'mock-bike-key',
+    imageKey: null,
     name: '赤いキーホルダーの鍵',
     category: '鍵・カード',
     foundDate: '2026-08-08',
@@ -258,6 +275,7 @@ export const mockLostItems: RegisteredItem[] = [
   },
   {
     id: 'mock-power-bank',
+    imageKey: null,
     name: 'モバイルバッテリー',
     category: '電子機器',
     foundDate: '2026-07-27',
@@ -273,6 +291,7 @@ export const mockLostItems: RegisteredItem[] = [
   },
   {
     id: 'mock-glasses-case',
+    imageKey: null,
     name: '緑色の眼鏡ケース',
     category: 'その他',
     foundDate: '2026-07-06',
@@ -288,6 +307,7 @@ export const mockLostItems: RegisteredItem[] = [
   },
   {
     id: 'mock-blue-notebook',
+    imageKey: null,
     name: '青い単語帳',
     category: '文房具・書籍',
     foundDate: '2026-06-24',

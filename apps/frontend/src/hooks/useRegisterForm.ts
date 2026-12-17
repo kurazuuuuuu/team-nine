@@ -1,8 +1,11 @@
 import { createContext, useContext } from 'react'
-import type { LostItem, NewLostItem } from '../lib/lostItem'
+import type { LostItem } from '../lib/lostItem'
 
 export type RegisterForm = {
-  values: NewLostItem
+  values: LostItem
+  photoName: string
+  photoPreviewUrl: string
+  photoFile: File | null
   updateField: (field: keyof LostItem, value: string) => void
   selectPhoto: (file: File | undefined) => void
   reset: () => void
